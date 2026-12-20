@@ -1,6 +1,16 @@
 # BungoBrewMonitor
 Monitoring for Bungo Brew Co FVs and CO2 emissions
 
+## How it works
+
+A Raspberry Pi in the brewery samples a DS18B20 1-wire temperature probe every
+second into a rolling CSV, and uploads the log to a private S3 bucket every six
+readings (`brewlogger.py`). A static `BrewLogger.html` page (Chart.js +
+`brewlog_script.js`) reads the aggregated CSV straight out of the bucket and
+draws the live fermentation curve - CORS configured on the bucket for external
+hosting. Optional CJMCU-811 (VOC/CO2) and BMP280 (pressure) sensors feed extra
+series. No server anywhere: Pi -> S3 -> static page.
+
 
 Set up AWS as per:
 https://realpython.com/python-boto3-aws-s3/
